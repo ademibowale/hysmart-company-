@@ -2,14 +2,7 @@
 
 A responsive React + Vite corporate website for HySmart Technology Limited.
 
-## Company information currently included
-- Legal name: HySmart Technology Limited
-- CAC Registration No.: RC 9893150
-- Office: 15 Idera Crescent, Sagamu Shimawa, Ogun State, Nigeria
-- Email: hytechcitysoftware@gmail.com
-- Telephone: +234 803 913 9522
-- WhatsApp: +234 808 658 5395
-
+ 
 ## Run locally
 1. Install Node.js (LTS).
 2. Run `npm install`.
