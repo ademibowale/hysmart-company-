@@ -18,7 +18,42 @@ function App(){
  const visible=active==='all'?products:products.filter(p=>p.id===active);
  const wa='https://wa.me/2348086585395?text='+encodeURIComponent('Hello HySmart Technology Limited, I would like to enquire about your software solutions.');
  const update=(e)=>setForm({...form,[e.target.name]:e.target.value});
- async function submit(e){e.preventDefault();setStatus('Sending your enquiry…');try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)});if(!r.ok)throw new Error('Contact service is not configured yet.');setStatus('Thank you. Your enquiry has been received.');setForm({name:'',company:'',email:'',phone:'',product:'',message:''});}catch(err){const subject=encodeURIComponent(`HySmart website enquiry — ${form.product||'General enquiry'}`);const body=encodeURIComponent(`Name: ${form.name}\nCompany: ${form.company}\nEmail: ${form.email}\nPhone: ${form.phone}\nSoftware: ${form.product}\n\nRequirements:\n${form.message}`);window.location.href=`mailto:hytechcitysoftware@gmail.com?subject=${subject}&body=${body}`;setStatus('Your email application has been opened with your enquiry. If it did not open, email hytechcitysoftware@gmail.com directly.');}}
+ async function submit(e) {
+  e.preventDefault();
+  setStatus('Sending your enquiry…');
+
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form)
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || data.ok !== true) {
+      const details = data.details;
+      const reason =
+        (details && (details.message || details.error || details.name)) ||
+        data.message ||
+        data.error ||
+        `Server error: ${response.status}`;
+      throw new Error(reason);
+    }
+
+    setStatus('Thank you! Your enquiry has been sent successfully.');
+    setForm({
+      name: '',
+      company: '',
+      email: '',
+      phone: '',
+      product: '',
+      message: ''
+    });
+  } catch (error) {
+    setStatus(`Enquiry failed: ${error.message}. Please contact us directly at hytechcitysoftware@gmail.com.`);
+  }
+}
  return <><header className="header"><div className="container nav-wrap"><Logo/><nav className={mobileOpen?'nav nav-open':'nav'}><a href="#solutions" onClick={()=>setMobileOpen(false)}>Solutions</a><a href="#about" onClick={()=>setMobileOpen(false)}>About us</a><a href="#why" onClick={()=>setMobileOpen(false)}>Why HySmart</a><a href="#founder" onClick={()=>setMobileOpen(false)}>Founder</a><a href="#contact" onClick={()=>setMobileOpen(false)}>Contact</a><a className="nav-cta" href="#contact" onClick={()=>setMobileOpen(false)}>Request a solution <ArrowUpRight size={16}/></a></nav><button className="menu-btn" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Toggle navigation">{mobileOpen?<X/>:<Menu/>}</button></div></header>
  <main><section className="hero" id="home"><div className="hero-grid"></div><div className="container hero-content"><div className="hero-copy"><div className="eyebrow"><span className="eyebrow-dot"></span> BUSINESS SOFTWARE · DIGITAL INNOVATION</div><h1>Technology built around <em>your business.</em></h1><p className="hero-lead">We build modern web applications, mobile applications and business management software that help organisations simplify operations, work smarter and grow with confidence.</p><div className="hero-actions"><a className="btn btn-primary" href="#solutions">Explore our solutions <ArrowRight size={18}/></a><a className="btn btn-outline" href="#contact">Discuss your project</a></div><div className="hero-proof"><span><CheckCircle2 size={16}/> Business-focused solutions</span><span><CheckCircle2 size={16}/> Custom application development</span></div></div><div className="hero-visual"><div className="visual-orbit orbit-one"></div><div className="visual-orbit orbit-two"></div><div className="dashboard-card"><div className="dash-top"><span className="dash-logo">H</span><div><b>HySmart Workspace</b><small>Business overview</small></div><span className="live-dot">●</span></div><div className="dash-greeting">A clearer view of your business.</div><div className="dash-metrics"><div><small>Operations</small><b>Connected</b><span className="metric-line"></span></div><div><small>Workflows</small><b>Organised</b><span className="metric-line metric-two"></span></div></div><div className="dash-list"><div><span className="mini-icon blue"><Building2 size={15}/></span><span><b>Project management</b><small>Plan · Track · Deliver</small></span><ArrowUpRight size={15}/></div><div><span className="mini-icon orange"><Fuel size={15}/></span><span><b>Business operations</b><small>Monitor · Manage · Report</small></span><ArrowUpRight size={15}/></div><div><span className="mini-icon green"><Zap size={15}/></span><span><b>Custom solutions</b><small>Designed around your needs</small></span><ArrowUpRight size={15}/></div></div></div><div className="floating-chip chip-top"><Sparkles size={16}/> Built for real business needs</div><div className="floating-chip chip-bottom"><Smartphone size={17}/> Web + Mobile</div></div></div><div className="container hero-foot"><span>HYSMART TECHNOLOGY LIMITED</span><span>CAC REGISTRATION NO. RC 9893150</span><span>PROUDLY NIGERIAN · BUILT FOR BUSINESS</span></div></section>
  <section className="intro-strip"><div className="container intro-inner"><p>One technology partner.<br/><strong>Multiple ways to move your business forward.</strong></p><a href="#about" className="text-link">Get to know HySmart <ArrowRight size={16}/></a></div></section>
